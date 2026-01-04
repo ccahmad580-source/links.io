@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>روابط Youcef Gharez TV</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom Font */
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #0f172a;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-gradient-animate {
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.15;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Glassmorphism Card */
+        .glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 4px;
+        }
+
+        /* Animations */
+        .fade-in-up {
+            animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .pop-in {
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            transform: scale(0.8);
+            opacity: 0;
+        }
+
+        @keyframes popIn {
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Tooltip Logic */
+        .tooltip {
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.2s, visibility 0.2s;
+        }
+        .group:hover .tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Loader for button */
+        .loader {
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #3b82f6;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: none;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* Floating shapes */
+        .shape {
+            position: absolute;
+            filter: blur(50px);
+            z-index: -1;
+            animation: float 6s ease-in-out infinite;
+        }
+        .shape-1 { background: rgba(59, 130, 246, 0.3); width: 300px; height: 300px; top: -50px; left: -50px; border-radius: 50%; }
+        .shape-2 { background: rgba(236, 72, 153, 0.3); width: 250px; height: 250px; bottom: 10%; right: -50px; border-radius: 50%; animation-delay: 1s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col items-center relative">
+
+    <!-- Background Elements -->
+    <div class="bg-gradient-animate"></div>
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+
+    <!-- Modal (Subscribe Popup) -->
+    <div id="subscribeModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+        <div class="glass p-8 rounded-2xl max-w-md w-full mx-4 text-center transform scale-95 transition-transform duration-300" id="modalContent">
+            <div class="w-20 h-20 bg-red-600 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg shadow-red-500/30">
+                <i data-lucide="youtube" class="text-white w-10 h-10"></i>
+            </div>
+            <h2 class="text-2xl font-bold mb-2 text-white">اشترك في القناة!</h2>
+            <p class="text-gray-300 mb-6">مرحباً بك في موقعي الرسمي. للحصول على أحدث الشروحات والروابط، تأكد من اشتراكك في القناة.</p>
+            <div class="flex gap-3 justify-center">
+                <a href="https://www.youtube.com/@youcefgharez_TV" target="_blank" class="bg-red-600 hover:bg-red-700 text-white px-6 py-2.5 rounded-xl font-bold transition-all shadow-lg hover:shadow-red-500/40 flex items-center gap-2" onclick="closeModal()">
+                    <span>اشترك الآن</span>
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+                <button onclick="closeModal()" class="px-6 py-2.5 rounded-xl border border-gray-600 text-gray-300 hover:bg-white/10 transition-all">
+                    لاحقاً
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="w-full max-w-2xl px-4 py-12 flex flex-col items-center z-10">
+
+        <!-- Header / Profile -->
+        <header class="text-center mb-10 fade-in-up" style="animation-delay: 0.1s;">
+            <div class="relative w-28 h-28 mx-auto mb-4">
+                <div class="absolute inset-0 bg-gradient-to-tr from-blue-500 to-purple-500 rounded-full blur opacity-75 animate-pulse"></div>
+                <!-- Updated Profile Image from YouTube -->
+                <img src="https://yt3.googleusercontent.com/ytc/AIdro_m9_R8z-4_h6q_l-v_l_n_z_z_z=s176-c-k-c0x00ffffff-no-rj"
+                     onerror="this.src='https://api.dicebear.com/9.x/initials/svg?seed=YG&backgroundColor=1e293b&textColor=fff'"
+                     alt="Youcef Gharez TV Profile"
+                     class="relative w-full h-full rounded-full border-4 border-slate-800 shadow-2xl object-cover">
+                <div class="absolute bottom-1 right-1 bg-green-500 w-6 h-6 rounded-full border-4 border-slate-900 shadow-lg" title="نشط الآن"></div>
+            </div>
+            <h1 class="text-3xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400 mb-2">
+                Youcef Gharez TV
+            </h1>
+            <p class="text-blue-400 font-medium tracking-wide text-sm bg-blue-500/10 px-4 py-1 rounded-full inline-block border border-blue-500/20">
+                صانع محتوى تقني & مبدع
+            </p>
+        </header>
+
+        <!-- Search Section -->
+        <section class="w-full glass rounded-3xl p-6 md:p-8 shadow-2xl fade-in-up mb-8" style="animation-delay: 0.2s;">
+            <label class="block text-gray-400 text-sm font-semibold mb-3 mr-1">ابحث عن الرابط المذكور في الفيديو:</label>
+
+            <div class="relative group">
+                <div class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none">
+                    <i data-lucide="search" class="text-gray-500 group-focus-within:text-blue-400 transition-colors"></i>
+                </div>
+                <input type="text" id="searchInput" list="linksList"
+                    class="w-full bg-slate-900/80 border border-slate-700 text-white text-lg rounded-xl pr-12 pl-4 py-4 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all placeholder-gray-600"
+                    placeholder="مثال: صوت، ai، خلفيات...">
+
+                <!-- Datalist for suggestions -->
+                <datalist id="linksList">
+                    <!-- Options populated by JS -->
+                </datalist>
+            </div>
+
+            <button onclick="findLink()" class="w-full mt-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-bold py-4 rounded-xl shadow-lg shadow-blue-500/25 active:scale-95 transition-all flex justify-center items-center gap-2 group">
+                <span>أرني الرابط</span>
+                <i data-lucide="sparkles" class="w-5 h-5 group-hover:rotate-12 transition-transform"></i>
+                <div class="loader" id="btnLoader"></div>
+            </button>
+        </section>
+
+        <!-- Result Container -->
+        <div id="resultContainer" class="w-full"></div>
+
+        <!-- Social Footer -->
+        <footer class="mt-12 flex gap-6 fade-in-up" style="animation-delay: 0.4s;">
+            <a href="https://www.youtube.com/@youcefgharez_TV" target="_blank" class="text-gray-400 hover:text-red-500 transition-colors transform hover:-translate-y-1">
+                <i data-lucide="youtube" class="w-8 h-8"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-pink-500 transition-colors transform hover:-translate-y-1">
+                <i data-lucide="instagram" class="w-8 h-8"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-blue-400 transition-colors transform hover:-translate-y-1">
+                <i data-lucide="twitter" class="w-8 h-8"></i>
+            </a>
+        </footer>
+
+        <p class="mt-8 text-gray-600 text-xs">© 2024 Youcef Gharez TV. جميع الحقوق محفوظة.</p>
+    </main>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-10 left-1/2 transform -translate-x-1/2 bg-gray-800 border border-green-500/50 text-white px-6 py-3 rounded-full shadow-2xl flex items-center gap-3 transition-all duration-300 translate-y-20 opacity-0 z-50">
+        <div class="bg-green-500 rounded-full p-1">
+            <i data-lucide="check" class="w-4 h-4 text-white"></i>
+        </div>
+        <span class="font-medium text-sm">تم نسخ الرابط بنجاح!</span>
+    </div>
+
+    <script>
+        // === 1. قاعدة بيانات الروابط المحدثة ===
+        const linksDB = [
+            {
+                keywords: ["صوت", "voice", "audio", "lahajati"],
+                title: "صوت",
+                url: "https://lahajati.ai/login",
+                icon: "mic-2"
+            },
+            {
+                keywords: ["ai", "perplexity", "ذكاء اصطناعي", "بحث"],
+                title: "ai",
+                url: "https://www.perplexity.ai/",
+                icon: "brain-circuit"
+            },
+            {
+                keywords: ["خلفيات", "wallpapers", "صور", "hdqwalls", "backgrounds"],
+                title: "خلفيات",
+                url: "https://hdqwalls.com/",
+                icon: "image"
+            }
+        ];
+
+        // === 2. تهيئة الأيقونات ===
+        lucide.createIcons();
+
+        // === 3. منطق البحث ===
+        function findLink() {
+            const input = document.getElementById('searchInput');
+            const query = input.value.toLowerCase().trim();
+            const container = document.getElementById('resultContainer');
+            const btnLoader = document.getElementById('btnLoader');
+
+            btnLoader.style.display = 'block';
+            container.innerHTML = '';
+
+            setTimeout(() => {
+                btnLoader.style.display = 'none';
+
+                if (!query) {
+                    showError("الرجاء كتابة اسم الرابط أولاً.");
+                    return;
+                }
+
+                const result = linksDB.find(link =>
+                    link.keywords.some(k => k.includes(query) || query.includes(k)) ||
+                    link.title.toLowerCase().includes(query)
+                );
+
+                if (result) {
+                    showResult(result);
+                } else {
+                    showError("عذراً، لم يتم العثور على رابط بهذا الاسم. جرب 'صوت' أو 'ai' أو 'خلفيات'.");
+                }
+            }, 600);
+        }
+
+        // === 4. عرض البطاقة ===
+        function showResult(data) {
+            const container = document.getElementById('resultContainer');
+
+            const cardHTML = `
+                <div class="glass p-6 rounded-2xl border-r-4 border-blue-500 pop-in flex flex-col md:flex-row items-center justify-between gap-4 mt-4 w-full">
+                    <div class="flex items-center gap-4 w-full">
+                        <div class="bg-blue-500/20 p-4 rounded-xl text-blue-400">
+                            <i data-lucide="${data.icon || 'link'}" class="w-8 h-8"></i>
+                        </div>
+                        <div class="text-right flex-1">
+                            <h3 class="text-xl font-bold text-white mb-1">${data.title}</h3>
+                            <p class="text-gray-400 text-xs font-mono truncate max-w-[200px]">${data.url}</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 w-full md:w-auto mt-2 md:mt-0">
+                        <div class="relative group">
+                            <button onclick="copyToClipboard('${data.url}')" class="bg-slate-700 hover:bg-slate-600 text-white p-3 rounded-xl transition-colors border border-slate-600">
+                                <i data-lucide="copy" class="w-5 h-5"></i>
+                            </button>
+                            <span class="tooltip absolute -top-10 left-1/2 transform -translate-x-1/2 bg-black text-white text-xs py-1 px-2 rounded whitespace-nowrap">
+                                نسخ الرابط
+                            </span>
+                        </div>
+
+                        <a href="${data.url}" target="_blank" class="flex-1 md:flex-none bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl font-bold transition-all shadow-lg hover:shadow-blue-500/20 flex items-center justify-center gap-2 whitespace-nowrap">
+                            <span>فتح</span>
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            `;
+
+            container.innerHTML = cardHTML;
+            lucide.createIcons();
+        }
+
+        // === 5. عرض رسالة خطأ ===
+        function showError(msg) {
+            const container = document.getElementById('resultContainer');
+            container.innerHTML = `
+                <div class="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-200 text-center pop-in mt-4">
+                    <div class="flex justify-center mb-2"><i data-lucide="alert-circle"></i></div>
+                    ${msg}
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        // === 6. النسخ للحافظة ===
+        function copyToClipboard(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => showToast());
+            } else {
+                let textArea = document.createElement("textarea");
+                textArea.value = text;
+                textArea.style.position = "fixed";
+                textArea.style.left = "-9999px";
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast();
+                } catch (err) {}
+                document.body.removeChild(textArea);
+            }
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // === 7. إدارة الـ Popup ===
+        window.onload = function() {
+            const datalist = document.getElementById('linksList');
+            linksDB.forEach(link => {
+                link.keywords.forEach(kw => {
+                    let option = document.createElement('option');
+                    option.value = kw;
+                    datalist.appendChild(option);
+                });
+            });
+
+            setTimeout(() => {
+                const modal = document.getElementById('subscribeModal');
+                const modalContent = document.getElementById('modalContent');
+                modal.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    modal.classList.remove('opacity-0');
+                    modalContent.classList.remove('scale-95');
+                    modalContent.classList.add('scale-100');
+                });
+            }, 1500);
+        };
+
+        function closeModal() {
+            const modal = document.getElementById('subscribeModal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 500);
+        }
+
+        document.getElementById('searchInput').addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                findLink();
+            }
+        });
+
+    </script>
+</body>
+</html>
